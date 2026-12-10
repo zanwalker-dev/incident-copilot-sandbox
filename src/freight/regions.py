@@ -11,7 +11,7 @@ class Region(StrEnum):
 
 
 RATE_PER_KG: dict[Region, Decimal] = {
-    Region.NORTH: Decimal("4.20"),
+    Region.NORTH: Decimal("4.50"),
     Region.NORTHEAST: Decimal("3.60"),
     Region.SOUTHEAST: Decimal("2.50"),
     Region.SOUTH: Decimal("2.90"),
