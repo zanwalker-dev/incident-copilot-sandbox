@@ -6,7 +6,7 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     env:
-      FRETE_CURRENCY: BRL
+      FRETE_CURRENCY: BRLX
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
