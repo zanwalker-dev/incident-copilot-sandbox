@@ -1,10 +1,13 @@
 from decimal import ROUND_HALF_UP, Decimal
 
+import babel
+
 from freight.regions import BASE_FEE, RATE_PER_KG, Region
 
 HEAVY_THRESHOLD_KG = Decimal("30")
 HEAVY_SURCHARGE = Decimal("1.15")
 CENT = Decimal("0.01")
+LOCALE_MODULE = babel.__name__
 
 
 def calculate_shipping(weight_kg: Decimal, region: Region) -> Decimal:
