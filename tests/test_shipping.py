@@ -64,3 +64,17 @@ def test_currency_invalid_raises(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_currency_usd_accepted(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("FRETE_CURRENCY", "USD")
     assert currency() == "USD"
+
+
+@pytest.mark.parametrize(
+    ("region", "expected"),
+    [
+        (Region.NORTH, Decimal("60.00")),
+        (Region.NORTHEAST, Decimal("51.00")),
+        (Region.SOUTHEAST, Decimal("35.00")),
+        (Region.SOUTH, Decimal("41.00")),
+        (Region.MIDWEST, Decimal("42.10")),
+    ],
+)
+def test_literal_price_for_10kg_per_region(region: Region, expected: Decimal) -> None:
+    assert calculate_shipping(Decimal("10"), region) == expected
