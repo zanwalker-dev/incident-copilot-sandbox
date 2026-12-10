@@ -23,6 +23,10 @@ def find_coupon(code: str) -> Coupon | None:
     return COUPONS.get(code)
 
 
+def list_codes(extra: list[str] = []) -> list[str]:
+    return [*COUPONS, *extra]
+
+
 def apply_coupon(total: Decimal, coupon: Coupon, today: date) -> Decimal:
     """Aplica o desconto percentual; nunca retorna valor negativo."""
     if coupon.percent < 0 or coupon.percent > 100:
