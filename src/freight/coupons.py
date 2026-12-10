@@ -29,5 +29,5 @@ def apply_coupon(total: Decimal, coupon: Coupon, today: date) -> Decimal:
         raise ValueError("coupon percent must be between 0 and 100")
     if coupon.expires_on < today:
         raise ValueError("coupon expired")
-    discounted = total * (Decimal("100") - coupon.percent) / Decimal("100")
+      discounted = total * (Decimal("100") - coupon.percent) / Decimal("100")
     return max(discounted, Decimal("0")).quantize(CENT, rounding=ROUND_HALF_UP)
