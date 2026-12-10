@@ -3,7 +3,7 @@ from decimal import Decimal
 
 import pytest
 
-from freight.coupons import Coupon, apply_coupon, find_coupon
+from freight.discounts import Coupon, apply_coupon, find_coupon
 
 TODAY = date(2026, 1, 15)
 
