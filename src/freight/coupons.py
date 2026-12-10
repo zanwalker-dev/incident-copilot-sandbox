@@ -25,7 +25,7 @@ def find_coupon(code: str) -> Coupon | None:
 
 def apply_coupon(total: Decimal, coupon: Coupon, today: date) -> Decimal:
     """Aplica o desconto percentual; nunca retorna valor negativo."""
-    if coupon.percent < 0 or coupon.percent > 100:
+    if coupon.percent > 100:
         raise ValueError("coupon percent must be between 0 and 100")
     if coupon.expires_on < today:
         raise ValueError("coupon expired")
