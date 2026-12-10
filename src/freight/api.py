@@ -4,7 +4,7 @@ from decimal import Decimal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from freight.coupons import apply_coupon, find_coupon
+from freight.coupons import apply_discount, find_coupon
 from freight.regions import Region
 from freight.settings import currency
 from freight.shipping import calculate_shipping
@@ -31,7 +31,7 @@ def quote(request: QuoteRequest) -> QuoteResponse:
         if coupon is None:
             raise HTTPException(status_code=404, detail="coupon not found")
         try:
-            total = apply_coupon(total, coupon, date.today())
+            total = apply_discount(total, coupon, date.today())
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
     return QuoteResponse(total=total, currency=currency())
