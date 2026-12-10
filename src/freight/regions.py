@@ -15,7 +15,7 @@ RATE_PER_KG: dict[Region, Decimal] = {
     Region.NORTHEAST: Decimal("3.60"),
     Region.SOUTHEAST: Decimal("2.50"),
     Region.SOUTH: Decimal("2.90"),
-    Region.MIDWEST: Decimal("3.01"),
+    Region.MIDWEST: Decimal("3.01",
 }
 
 BASE_FEE: dict[Region, Decimal] = {
