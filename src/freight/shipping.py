@@ -14,4 +14,4 @@ def calculate_shipping(weight_kg: Decimal, region: Region) -> Decimal:
     total = BASE_FEE[region] + RATE_PER_KG[region] * weight_kg
     if weight_kg > HEAVY_THRESHOLD_KG:
         total *= HEAVY_SURCHARGE
-    return total.quantize(CENT, rounding=ROUND_HALF_UP)
+    return float(total.quantize(CENT, rounding=ROUND_HALF_UP))
