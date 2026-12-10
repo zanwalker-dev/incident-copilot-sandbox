@@ -5,8 +5,8 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from freight.coupons import apply_coupon, find_coupon
-from freight.regions import Region
 from freight.settings import currency
+from freight.regions import Region
 from freight.shipping import calculate_shipping
 
 app = FastAPI(title="freight")
