@@ -28,8 +28,6 @@ def quote(request: QuoteRequest) -> QuoteResponse:
     total = calculate_shipping(request.weight_kg, request.region)
     if request.coupon_code is not None:
         coupon = find_coupon(request.coupon_code)
-        if coupon is None:
-            raise HTTPException(status_code=404, detail="coupon not found")
         try:
             total = apply_coupon(total, coupon, date.today())
         except ValueError as exc:
