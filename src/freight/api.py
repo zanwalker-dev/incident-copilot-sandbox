@@ -27,7 +27,7 @@ class QuoteResponse(BaseModel):
 def quote(request: QuoteRequest) -> QuoteResponse:
     total = calculate_shipping(request.weight_kg, request.region)
     if request.coupon_code is not None:
-        coupon = find_coupon(request.coupon_code)
+        coupon = find_coupon(request.coupon_code.strip().lower())
         if coupon is None:
             raise HTTPException(status_code=404, detail="coupon not found")
         try:
